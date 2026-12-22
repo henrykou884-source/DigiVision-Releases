@@ -10,4 +10,6 @@
 
 安装包来自原发布方。安装前核对操作系统、授权及发布方提供的校验值。Windows 平台离线版需要下载全部分卷，按原版本说明合并后安装。SOP 更新包和基础安装包版本可能不同。
 
+[下载离线展示 v0.2.0](https://github.com/henrykou884-source/DigiVision-Releases/releases/tag/demo-v0.2.0) · 解压 DigiVision-Preview.zip 后打开 index.html。
+
 本站发布的离线技术演示仅用于查看模拟示例，不连接任何设备。GitHub 自动生成的 Source code 压缩包只含本仓库的版本说明。
