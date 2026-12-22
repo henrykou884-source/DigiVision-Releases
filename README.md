@@ -1,15 +1,15 @@
-# DigiVision · 版本索引
+# DigiVision · 软件下载
 
-[产品中心与联合判定示例](https://henrykou884-source.github.io/DigiVision-Portal/) · [平台发布记录](https://github.com/zhupeng0521/DigiVision-Portal/releases) · [SOP 更新说明](https://ph1bo.github.io/DigiSOP-Releases/#download)
+[产品展示与联合复核](https://henrykou884-source.github.io/DigiVision-Portal/) · [试用版安装说明](https://github.com/henrykou884-source/DigiVision-Releases/releases/tag/clients-2026.12.22) · [下载 SHA-256 校验值](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/clients-2026.12.22/SHA256SUMS.txt)
 
-| 产品 | Windows x64 | macOS Apple 芯片 |
+| 2026.12.22 试用版 | Windows x64 | macOS Apple 芯片 |
 | --- | --- | --- |
-| DigiVision 平台 | [在线安装器 v2](https://github.com/zhupeng0521/DigiVision-Portal/releases/download/windows-online-v2/DigiVision-Online-x64.exe) | [1.2.3.1008](https://github.com/zhupeng0521/DigiVision-Portal/releases/download/v1.2.3.1008-macos-arm64/DigiVision-Platform-1.2.3.1008-macos-arm64.dmg) |
-| DigiVision 缺陷检测 | [查看发布状态](https://zhupeng0521.github.io/DigiVision-Portal/#inspect) | 暂无已核实安装包 |
-| DigiVision SOP 智能工位 | [CPU 基础包 2.1.1.1001](https://github.com/ph1bo/DigiSOP-Releases/releases/download/v2.1.1.1001/DigiSOP-2.1.1.1001-Windows-x64-CPU-Setup.exe) · [CUDA 及更新](https://ph1bo.github.io/DigiSOP-Releases/#download) | [基础包 2.1.1.1001](https://github.com/ph1bo/DigiSOP-Releases/releases/download/v2.1.1.1001/DigiSOP-2.1.1.1001-macOS-arm64.dmg) |
+| DigiVision 平台 | [在线安装器 · 6.9 MiB](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/clients-2026.12.22/DigiVision-Platform-Online-x64.exe) | [原发布方 · 1.2.3.1008](https://github.com/zhupeng0521/DigiVision-Portal/releases/download/v1.2.3.1008-macos-arm64/DigiVision-Platform-1.2.3.1008-macos-arm64.dmg) |
+| DigiVision 缺陷检测 | [安装包 · 463 MiB](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/clients-2026.12.22/DigiVision-Inspect-Windows-x64-Setup.exe) | 仅提供 Windows 版 |
+| DigiVision SOP 智能工位 | [CPU 安装包 · 225 MiB](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/clients-2026.12.22/DigiVision-SOP-Windows-x64-CPU-Setup.exe) | [DMG · 250 MiB](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/clients-2026.12.22/DigiVision-SOP-macOS-arm64.dmg) |
 
-安装包来自原发布方。安装前核对操作系统、授权及发布方提供的校验值。Windows 平台离线版需要下载全部分卷，按原版本说明合并后安装。SOP 更新包和基础安装包版本可能不同。
+- 平台在线安装器需要联网下载约 2.64 GB 的完整程序。Mac 版来自[原发布方](https://github.com/zhupeng0521/DigiVision-Portal/releases)，单独核对其校验值。
+- 缺陷检测请在干净的 Windows 测试机上安装，首次设置 admin 密码。安装包已包含 PostgreSQL、WebView2、.NET 桌面运行时、VC++ 和可选串口驱动。海康相机请另装 [MVS 5.1.0](https://www.hikrobotics.com/cn/machinevision/service/download/?module=0)。
+- SOP 首次使用按原设备授权流程激活。试用版未做商业代码签名，SOP Mac 版未公证。请遵循企业安装策略，在测试机验证授权、设备和流程。
 
-[下载离线展示 v0.2.0](https://github.com/henrykou884-source/DigiVision-Releases/releases/tag/demo-v0.2.0) · 解压 DigiVision-Preview.zip 后打开 index.html。
-
-本站发布的离线技术演示仅用于查看模拟示例，不连接任何设备。GitHub 自动生成的 Source code 压缩包只含本仓库的版本说明。
+这里仅发布安装文件与版本说明。GitHub 自动生成的 Source code 压缩包只含版本说明。
