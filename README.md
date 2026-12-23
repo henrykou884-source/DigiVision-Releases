@@ -1,26 +1,33 @@
-# DigiVision · 软件下载
+# DigiVision 软件下载
 
-[产品中心](https://henrykou884-source.github.io/DigiVision-Portal/#downloads) · [安装说明](https://github.com/henrykou884-source/DigiVision-Releases/releases/tag/desktop-20261222.5) · [SHA-256 校验值](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261222.5/SHA256SUMS.txt)
+[产品官网](https://henrykou884-source.github.io/DigiVision-Portal/) · [两页使用手册](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261223.1/DigiVision-Quickstart-ZH.pdf) · [SHA-256 校验值](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261223.1/SHA256SUMS.txt)
 
 | 产品 | Windows x64 | macOS Apple 芯片 |
 | --- | --- | --- |
-| DigiVision 平台 | [在线安装器 · 350.1 MiB](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261222.5/DigiVision-Platform-Windows-x64-Online.exe) | [DMG · 1.28 GiB](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261222.5/DigiVision-Platform-macOS-arm64.dmg) |
-| DigiVision 缺陷检测 | [在线安装器 · 350.1 MiB](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261222.5/DigiVision-Inspect-Windows-x64-Setup.exe) | [DMG · 923.0 MiB](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261222.5/DigiVision-Inspect-macOS-arm64.dmg) |
-| DigiVision SOP 智能工位 | [CPU 安装包 · 224.7 MiB](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261222.4/DigiVision-SOP-Windows-x64-CPU-Setup.exe) | [DMG · 247.8 MiB](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261222.4/DigiVision-SOP-macOS-arm64.dmg) |
+| DigiVision 平台 | [在线安装器](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261223.1/DigiVision-Platform-Windows-x64-Online.exe) | [安装镜像](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261223.1/DigiVision-Platform-macOS-arm64.dmg) |
+| DigiVision-VIMA | [在线安装器](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261223.1/DigiVision-VIMA-Windows-x64-Setup.exe) | [安装镜像](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261223.1/DigiVision-VIMA-macOS-arm64.dmg) |
+| DigiVision-SOP | [CPU 安装包](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261223.1/DigiVision-SOP-Windows-x64-CPU-Setup.exe) | [安装镜像](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261223.1/DigiVision-SOP-macOS-arm64.dmg) |
 
-### 先体验，再接入现场
+### 选择产品
 
-安装 **DigiVision 平台** 或 **DigiVision 缺陷检测** 其中一款即可。两个客户端都带有以下入口。
+- **DigiVision 平台**　用于整理数据、标注缺陷、训练模型和管理版本。
+- **DigiVision-VIMA**　用于外观检测与尺寸测量。可选 3D 模块仍在规划中。
+- **DigiVision-SOP**　用于装配步骤核验与异常追溯，首次使用需要设备证书和独立的工位账号。
 
-- **合成样本体验**　无需登录、授权或相机。使用 36 张内置样本，可从「在线检测」运行演练，检查 NG 结果，再到「训练部署」重新训练。此模式只接受内置样本。
-- **现场工作站**　使用本机 admin 账号并申请测试授权。连接相机或导入样本，标注、划分训练集和验证集，训练后选择「一键部署」。模型须通过验证才能切换。在线检测的 NG 进入「异常复核」，人工确认后再用于训练。
-- **原有工作台**　保留项目、算法、工单和设备管理等各自原有功能。SOP 智能工位仍独立安装与授权，下载沿用上一版。
+### 是否需要安装平台
 
-### 安装要求
+VIMA 和 SOP 都可单独运行。仅需要现场检测或工序核验时，直接安装相应客户端。需要在电脑上集中管理项目、数据集和模型时，安装 DigiVision 平台本机版。企业内网部署需单独评估项目环境，SaaS 暂未开放。详见[平台部署方式](https://henrykou884-source.github.io/DigiVision-Portal/platform.html#deployment)。
 
-请先退出旧版并备份工作区。两款软件共用同一用户的现场工作目录，同一工位一次只开一个客户端。关闭应用前应停止采集并等待训练完成。
+### 安装与升级
 
-- **Windows x64**　建议使用全新测试机。两个安装器均需联网，按提示安装缺失的检测服务（约 463 MiB）并设置本机 admin 密码，平台另需下载约 2.64 GB 基础组件。安装完毕后从对应的新版快捷方式进入。内置 CPU 训练。海康工业相机需另装 [MVS](https://www.hikrobotics.com/cn/machinevision/service/download/?module=0)。
-- **Apple 芯片 Mac**　平台要求 macOS 15 或以上，缺陷检测要求 macOS 14 或以上。将应用拖入「应用程序」。首次使用现场工作站设置独立的管理员密码。USB / UVC 设备请允许系统相机访问。专用工业相机可通过厂商软件将原图写入「采集同步」指定的目录。
-- **试用范围**　目前支持兼容的 YOLO11 Nano、YOLOv8 Nano 目标检测模型。现场项目沿用测试激活流程，尚未接入正式商用许可证服务。请用独立实物样本复核准确率、漏检和节拍，演练结果不代表产线指标。
-- **文件验证**　试用包未做商业签名，Mac 版未经 Apple 公证。请核对 SHA-256 并遵循所在单位的安装要求。
+先停止采集与训练，退出旧版并备份整个工作区。请保留原数据目录和授权文件。原检测客户端升级后请从 DigiVision-VIMA 图标进入。在 Mac 上确认项目和授权后，再移走原应用图标。平台与 VIMA 共用同一用户的现场数据，同一工位请一次只启动一款。
+
+- **Windows x64**　平台和 VIMA 为在线安装程序，首次下载约 463 MiB 检测服务，平台还需约 2.64 GB 基础组件。按提示设置管理员密码。SOP 为独立 CPU 安装包。海康工业相机需另装 [MVS 驱动](https://www.hikrobotics.com/cn/machinevision/service/download/?module=0)。
+- **Apple 芯片 Mac**　打开 DMG 并将应用拖入「应用程序」。平台要求 macOS 15 或更高版本，VIMA 要求 macOS 14 或更高版本。USB 相机请允许系统相机访问。工业相机可通过厂商软件将图像保存到「采集同步」指定的目录。
+- **校验**　试用包未做商业签名，Mac 版未经 Apple 公证。请核对 SHA-256 并遵循所在单位的软件安装要求。
+
+### 第一次运行
+
+1. 打开平台或 VIMA 的「合成样本体验」，使用内置的 36 张样本和演练模型。点击「检测一组新样本」，到「异常复核」查看 NG。此模式无需账号和相机。
+2. 在「现场工作站」中按提示设置本机密码并申请测试授权。连接相机、标注样本并划分训练集和验证集。训练通过验证后点击「一键部署」。使用独立样本确认误报、漏检和运行节拍。现场工作站支持兼容的 YOLO11 Nano、YOLOv8 Nano 目标检测模型，真实项目仍使用测试激活流程。
+3. SOP 在「设备管理」中接入相机，创建并发布配方，进入「实时检测」绑定工位，使用「运行追溯」复核异常。
