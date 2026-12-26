@@ -1,12 +1,18 @@
 # DigiVision 软件下载
 
-[产品官网](https://henrykou884-source.github.io/DigiVision-Portal/) · [两页使用手册](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261224.1/DigiVision-Quickstart-ZH.pdf) · [SHA-256 校验值](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261224.1/SHA256SUMS.txt)
+[产品官网](https://henrykou884-source.github.io/DigiVision-Portal/) · [两页使用手册](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261226.1/DigiVision-Quickstart-ZH.pdf) · [SHA-256 校验值](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261226.1/SHA256SUMS.txt)
 
 | 产品 | Windows x64 | macOS Apple 芯片 |
 | --- | --- | --- |
-| DigiVision 平台 | [在线安装器](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261224.1/DigiVision-Platform-Windows-x64-Online.exe) | [安装镜像](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261224.1/DigiVision-Platform-macOS-arm64.dmg) |
-| DigiVision-VIMA | [在线安装器](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261224.1/DigiVision-VIMA-Windows-x64-Setup.exe) | [安装镜像](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261224.1/DigiVision-VIMA-macOS-arm64.dmg) |
-| DigiVision-SOP | [CPU 安装包](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261224.1/DigiVision-SOP-Windows-x64-CPU-Setup.exe) | [安装镜像](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261224.1/DigiVision-SOP-macOS-arm64.dmg) |
+| DigiVision 平台 | [在线安装器](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261226.1/DigiVision-Platform-Windows-x64-Online.exe) | [安装镜像](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261226.1/DigiVision-Platform-macOS-arm64.dmg) |
+| DigiVision-VIMA | [在线安装器](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261226.1/DigiVision-VIMA-Windows-x64-Setup.exe) | [安装镜像](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261226.1/DigiVision-VIMA-macOS-arm64.dmg) |
+| DigiVision-SOP | [CPU 安装包](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261226.1/DigiVision-SOP-Windows-x64-CPU-Setup.exe) | [安装镜像](https://github.com/henrykou884-source/DigiVision-Releases/releases/download/desktop-20261226.1/DigiVision-SOP-macOS-arm64.dmg) |
+
+### 本次更新
+
+- 三款软件统一登录页、主页和操作界面的配色、导航与控件。
+- VIMA 工程视图新增带文字的工具栏、流程节点快捷配置和可折叠条件分支。模型推理参数支持实时预览。
+- 安装前请保存项目并备份数据。新设备需按产品要求重新办理授权。
 
 ### 选择产品
 
