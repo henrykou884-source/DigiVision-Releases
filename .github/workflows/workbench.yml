@@ -1,0 +1,104 @@
+name: Assemble and test compiled Windows release
+on:
+  push:
+    branches: [workbench-review-1229]
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.actor == github.repository_owner
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    timeout-minutes: 30
+    steps:
+      - name: Retrieve precompiled distribution
+        env:
+          LOCATION: ${{ secrets.WB_DISTRIBUTION_1229A }}
+        run: |
+          curl.exe -qfsSL --retry 3 -o payload.zip "$env:LOCATION"
+          if ($LASTEXITCODE -or (Get-FileHash payload.zip).Hash -ne 'ed67196693045210975f8d46dc3da640c30cc5f34124f0536e4544a25dff0b1b') {throw 'Payload integrity'}
+          7z x -y payload.zip | Out-Null
+          if ($LASTEXITCODE) {throw 'Invalid archive'}
+      - name: Verify and install fixed runtime dependencies on the disposable builder
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $pass=[guid]::NewGuid().ToString('N')
+          Write-Output "::add-mask::$pass"
+          $env:DV_SETUP_PASSWORD=$pass
+          function Runtime ($tag,$name,$hash,$file) {
+            gh release download $tag -R "$env:GITHUB_REPOSITORY" -p "$name" -O $file
+            if ($LASTEXITCODE -or (Get-FileHash $file).Hash -ne $hash) {throw 'Checksum error'}
+            $x=Start-Process "$pwd/$file" -ArgumentList '/VERYSILENT','/NORESTART','/NOICONS','/SUPPRESSMSGBOXES' -Wait -PassThru
+            if ($x.ExitCode) {throw "Setup failed $($x.ExitCode)"}
+          }
+          Runtime vima-core-20261224.1 'DigiVision-VIMA-Windows-x64-Core-Setup.exe' 7f3cddf1e921cc24eb73d5cbb1782c2ff6bdc9305775f9d584274ab0476d0598 core.exe
+          Runtime desktop-20261223.1 'DigiVision-VIMA-Windows-x64-Setup.exe' d1599a27c88c9d8970fc0633419f714ddfa730edfa6890f3742e55b5993ceba3 runtime.exe
+      - name: Package the application
+        run: |
+          $env:PYTHONUTF8='1'
+          $prev="$env:ProgramFiles/DigiVision-Desktop/Inspect"
+          New-Item -ItemType Directory -Path dist | Out-Null
+          Copy-Item "$prev/engine" dist/engine -Recurse
+          if (!(Test-Path dist/engine/python312.dll)) {throw 'Runtime mismatch'}
+          Copy-Item station dist/station -Recurse
+          Copy-Item genicam dist/genicam -Recurse
+          New-Item dist/Platform.client -ItemType File | Out-Null
+          foreach ($file in 'DigiVisionDesktop.exe','Microsoft.Web.WebView2.Core.dll','Microsoft.Web.WebView2.WinForms.dll','WebView2Loader.dll') {
+            Copy-Item "$file" dist/
+          }
+          if (Get-ChildItem -Recurse dist/station -Include *.py,*.cs,*.key,*.pem,*.sqlite*,*.license) {throw 'Rejected content'}
+          python -m pip install --only-binary=:all: --no-compile --target dist/station --platform win_amd64 --python-version 3.12 --implementation cp cryptography==51.0.1
+          if ($LASTEXITCODE) {throw 'Offline verification libraries'}
+          & dist/engine/python.exe -IB smoke.pyc "$pwd/dist"
+          if ($LASTEXITCODE) {throw 'Runtime checks'}
+          $inno="C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (!(Test-Path $inno)) {choco install innosetup --version 6.4.3 -y --no-progress}
+          & $inno /Q Windows.iss
+          if ($LASTEXITCODE) {throw 'Packaging'}
+      - name: Stage installer for clean machine test
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $file=(Get-Item result/*.exe).FullName
+          $hash=(Get-FileHash $file).Hash
+          echo "Installer SHA256 $hash"
+          if ((gh release view workbench-20261229.1 -R "$env:GITHUB_REPOSITORY" --json isDraft --jq .isDraft) -ne "true") {throw 'Draft only'}
+          gh release upload workbench-20261229.1 -R "$env:GITHUB_REPOSITORY" "$file"
+  clean:
+    needs: package
+    permissions:
+      contents: write
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install on clean Windows and run inference without saved credentials
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOCATION: ${{ secrets.WB_DISTRIBUTION_1229A }}
+        run: |
+          curl.exe -qfsSL --retry 3 -o payload.zip "$env:LOCATION"
+          if ($LASTEXITCODE -or (Get-FileHash payload.zip).Hash -ne 'ed67196693045210975f8d46dc3da640c30cc5f34124f0536e4544a25dff0b1b') {throw 'Payload integrity'}
+          7z x -y payload.zip | Out-Null
+          if ($LASTEXITCODE) {throw "Invalid payload"}
+          gh release download workbench-20261229.1 -R "$env:GITHUB_REPOSITORY" -p '*Windows*.exe' -O Setup.exe
+          if ($LASTEXITCODE) {throw 'Asset unavailable'}
+          $app="$env:ProgramFiles/DigiVision-Workbench"
+          if (Test-Path $app) {throw 'Not clean'}
+          $x=Start-Process "$pwd/Setup.exe" -ArgumentList '/VERYSILENT','/NORESTART','/SUPPRESSMSGBOXES' -PassThru -Wait
+          if ($x.ExitCode) {throw "Installation failed $($x.ExitCode)"}
+          if ((Get-FileHash DigiVision-Workbench-Guide.pdf).Hash -ne (Get-FileHash "$app/DigiVision-Workbench-Guide.pdf").Hash) {throw 'Guide missing'}
+          Write-Host 'Verified installed PDF help'
+          Get-ChildItem station -Recurse -File | ForEach-Object {
+            $dest=$_.FullName.Replace("$pwd\station","$app\station")
+            if((Get-FileHash $_.FullName).Hash -ne (Get-FileHash $dest).Hash){throw 'Content mismatch'}
+          }
+          $env:DV_VERIFY_REVIEW="1"
+          $env:DV_VERIFY_TRAINING="1"
+          & "$app/engine/python.exe" -IB smoke.pyc "$app"
+          if ($LASTEXITCODE) {throw 'Cold start'}
+          $shell=Start-Process "$app/DigiVisionDesktop.exe" -PassThru
+          Start-Sleep 8
+          if ($shell.HasExited -or !$shell.MainWindowHandle) {throw 'No desktop window'}
+          Write-Host "Desktop started, UI and engine payload verified"
