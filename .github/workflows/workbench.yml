@@ -1,0 +1,28 @@
+name: Stage verified review weights
+on:
+  push:
+    branches: [review-data-1229]
+permissions:
+  contents: write
+jobs:
+  models:
+    if: github.actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Verify both original Qwen files and stage on draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag=review-data-qwen3vl-2b-v1
+          test "$(gh release view "$tag" -R "$GITHUB_REPOSITORY" --json isDraft -q .isDraft)" = true
+          cat > SHA256SUMS.txt <<'END'
+          089d75c52f4b7ffc56ba998ffc50aae89fcafc755f9e7208aacca281dca6c2ae  Qwen3VL-2B-Instruct-Q4_K_M.gguf
+          f9a68fabba69c3b81e153367b2c7521030b0fa8bb0de400c9599c8e6725f9c82  mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf
+          END
+          for f in Qwen3VL-2B-Instruct-Q4_K_M.gguf mmproj-Qwen3VL-2B-Instruct-Q8_0.gguf; do
+            curl --proto '=https' --proto-redir '=https' -fsSL --retry 3 -o "$f" "https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct-GGUF/resolve/52d6c8ffea26cc873ac5ad116f8631268d7eb503/$f"
+          done
+          sha256sum -c SHA256SUMS.txt
+          gh release upload "$tag" -R "$GITHUB_REPOSITORY" *.gguf SHA256SUMS.txt
