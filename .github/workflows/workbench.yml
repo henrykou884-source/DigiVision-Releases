@@ -1,0 +1,45 @@
+name: Clean install and model regression on Windows
+on:
+  push:
+    branches: [workbench-recheck-1229]
+permissions:
+  contents: read
+jobs:
+  clean:
+    if: github.actor == github.repository_owner
+    permissions:
+      contents: write
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - name: Install on clean Windows and run inference without saved credentials
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LOCATION: ${{ secrets.WB_DISTRIBUTION_1229B }}
+        run: |
+          curl.exe -qfsSL --retry 3 -o payload.zip "$env:LOCATION"
+          if ($LASTEXITCODE -or (Get-FileHash payload.zip).Hash -ne 'ac249a0f3ae81323386c7b7b92ee171628504a352dc9392d5aa981d217e7acb2') {throw 'Payload integrity'}
+          7z x -y payload.zip | Out-Null
+          if ($LASTEXITCODE) {throw "Invalid payload"}
+          gh release download workbench-20261229.1 -R "$env:GITHUB_REPOSITORY" -p '*Windows*.exe' -O Setup.exe
+          if ($LASTEXITCODE) {throw 'Asset unavailable'}
+          if ((Get-FileHash Setup.exe).Hash -ne 'C44C259C0354F1E5492A6F02E478066D74568C846912391F45B3B1E3B7296D28') {throw 'Installer checksum'}
+          Write-Host "Installer SHA256 $((Get-FileHash Setup.exe).Hash)"
+          $app="$env:ProgramFiles/DigiVision-Workbench"
+          if (Test-Path $app) {throw 'Not clean'}
+          $x=Start-Process "$pwd/Setup.exe" -ArgumentList '/VERYSILENT','/NORESTART','/SUPPRESSMSGBOXES' -PassThru -Wait
+          if ($x.ExitCode) {throw "Installation failed $($x.ExitCode)"}
+          if ((Get-FileHash DigiVision-Workbench-Guide.pdf).Hash -ne (Get-FileHash "$app/DigiVision-Workbench-Guide.pdf").Hash) {throw 'Guide missing'}
+          Write-Host 'Verified installed PDF help'
+          Get-ChildItem station -Recurse -File | ForEach-Object {
+            $dest=$_.FullName.Replace("$pwd\station","$app\station")
+            if((Get-FileHash $_.FullName).Hash -ne (Get-FileHash $dest).Hash){throw 'Content mismatch'}
+          }
+          $env:DV_VERIFY_REVIEW="1"
+          $env:DV_VERIFY_TRAINING="1"
+          & "$app/engine/python.exe" -IB smoke.pyc "$app"
+          if ($LASTEXITCODE) {throw 'Cold start'}
+          $shell=Start-Process "$app/DigiVisionDesktop.exe" -PassThru
+          Start-Sleep 8
+          if ($shell.HasExited -or !$shell.MainWindowHandle) {throw 'No desktop window'}
+          Write-Host "Desktop started, UI and engine payload verified"
