@@ -1,0 +1,30 @@
+name: Verify macOS installer transfer
+on:
+  push:
+    branches: [review-image-1229]
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    if: github.actor == github.repository_owner
+    timeout-minutes: 25
+    steps:
+      - name: Verify temporary parts and stage macOS installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          file=DigiVision-Workbench-macOS-arm64.dmg
+          for tag in dmg-staging-20261229a workbench-20261229.1;do
+            test "$(gh release view "$tag" -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
+          done
+          for attempt in 1 2 3;do
+            gh release download dmg-staging-20261229a -R "$GITHUB_REPOSITORY" --skip-existing -p 'slice-*' && break
+            sleep 10
+          done
+          test "$(ls -1 slice-* | wc -l)" = 28
+          cat slice-* > "$file"
+          echo "fb7b3be9fad3a12f4d1b73ad3165a8367009a3b4cd3b89d0e18a7101bd52a119  $file" | sha256sum -c -
+          test "$(gh release view workbench-20261229.1 -R "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft)" = true
+          gh release upload workbench-20261229.1 -R "$GITHUB_REPOSITORY" "$file"
